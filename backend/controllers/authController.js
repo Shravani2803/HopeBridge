@@ -10,7 +10,7 @@ const register = async (req, res) => {
                 message: "All fields are required"
             });
         }
-        if (!["patient", "admin", "donor"].includes(role)) {
+        if (!["patient", "donor"].includes(role)) {
             return res.status(400).json({
                 message: "Invalid role"
             });

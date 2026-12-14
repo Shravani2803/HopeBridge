@@ -15,6 +15,7 @@ function Home() {
                 </div>
                 <div className="nav-buttons">
                     <Link to="/login/patient">Login</Link>
+                      <Link to="/admin/login">Admin</Link>
                     <Link to="/register/patient" className="nav-register">
                         Get Started
                     </Link>
