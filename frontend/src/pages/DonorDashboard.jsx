@@ -49,11 +49,7 @@ function DonorDashboard() {
         await Promise.all([loadCampaigns(), loadDonationHistory()]);
     };
 
-    useEffect(() => {
-        loadCampaigns();
-        loadDonationHistory();
-    }, []);
-
+    useEffect(() => { loadCampaigns(); loadDonationHistory(); }, []);
     const openPayment = (campaign) => {
         setInitialAmount(amounts[campaign._id] || "");
         setSelectedCampaign(campaign);
@@ -62,7 +58,6 @@ function DonorDashboard() {
     const completedTotal = donations
         .filter((donation) => donation.paymentStatus === "completed")
         .reduce((total, donation) => total + (donation.amount || 0), 0);
-
     return (
         <div className="donor-dashboard">
             <nav className="dashboard-nav">
@@ -80,7 +75,8 @@ function DonorDashboard() {
                 <h1>Make a Difference Today</h1>
                 <p>Explore campaigns and support people who need help.</p>
                 <div className="donor-demo-notice">
-                    SIMULATED DONATIONS ONLY — this app does not transfer real money or use real UPI credentials.
+                    <h3>Donations</h3>
+                    <p> Important Notice: This platform does not process actual financial transactions.</p>
                 </div>
                 <section className="donor-stats">
                     <div className="donor-stat-card">
@@ -98,7 +94,7 @@ function DonorDashboard() {
                 </section>
                 <section className="available-campaigns">
                     <h2>Explore Campaigns</h2>
-                    <p>Browse verified campaigns approved by HopeBridge.</p>
+                    <p>Browse verified campaigns approved by HopeBridge</p>
                     {pageError && <p className="donor-error" role="alert">{pageError}</p>}
                     {loading ? <p>Loading campaigns…</p> : campaigns.length === 0 ? (
                         <div className="campaign-list">No approved campaigns available yet.</div>
@@ -111,7 +107,7 @@ function DonorDashboard() {
                                 const remaining = Math.max(target - raised, 0);
                                 return (
                                     <article className="donor-stat-card donor-campaign-card" key={campaign._id}>
-                                        <span className="demo-chip">SIMULATED</span>
+                                        <span className="demo-chip">PAYMENTS</span>
                                         <h2>{campaign.title}</h2>
                                         <p>For {campaign.patient?.name || "HopeBridge patient"} · {campaign.category}</p>
                                         <p>{campaign.description}</p>
@@ -128,8 +124,7 @@ function DonorDashboard() {
                                             aria-label={`${campaign.title} simulated funding progress`}
                                             aria-valuenow={Math.round(percentage)}
                                             aria-valuemin="0"
-                                            aria-valuemax="100"
-                                        >
+                                            aria-valuemax="100">
                                             <div style={{ width: `${percentage}%` }} />
                                         </div>
                                         <p className="donor-progress-caption">{Math.round(percentage)}% funded · ₹{remaining.toLocaleString("en-IN")} remaining</p>
@@ -166,7 +161,7 @@ function DonorDashboard() {
                     <p>Every record below is a simulated transaction, not money transferred.</p>
                     {historyError && <p className="donor-error" role="alert">{historyError}</p>}
                     {historyLoading ? <p>Loading donation history…</p> : donations.length === 0 ? (
-                        <div className="campaign-list">Your simulated donations will appear here.</div>
+                        <div className="campaign-list">Your donations will appear here.</div>
                     ) : (
                         <div className="donation-history-list">
                             {donations.map((donation) => (

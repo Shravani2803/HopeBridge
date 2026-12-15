@@ -8,6 +8,9 @@
     color: #26352d;
     font-family: Arial, sans-serif;
 }
+.patient-dashboard h2 {
+    color:#247044;
+}
 .dashboard-nav {
     background: white;
     padding: 18px 7%;
@@ -51,7 +54,7 @@
 .dashboard-heading p,
 .campaign-form-section p,
 .my-campaigns p {
-    color: #718078;
+    color: #1ca95e;
 }
 .patient-stats {
     display: grid;
@@ -130,15 +133,23 @@
     margin-top: 18px;
 }
 .bank-details-section {
-    padding: 28px;
+      background: white;
+    max-width: 550px;
+    width: 100%;
+    margin: 20px auto 25px;
+    padding: 18px;
     border-radius: 10px;
-    margin-bottom: 25px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    box-shadow: 0 2px 10px rgba(59, 59, 59, 0.04);
 }
 .bank-details-section > p,
 .registered-bank-details p {
-    color: #718078;
+    color: #17864b;
 }
+.bank-details-section h2 {
+    margin-bottom: 8px;
+    color: #5db0cc;
+}
+
 .registered-bank-details {
     background: #f5f8f6;
     padding: 14px 18px;
@@ -203,5 +214,24 @@
     }
     .dashboard-content {
         margin-top: 25px;
+    }
+}
+.patient-stats {
+    display: flex;
+    gap: 20px;
+    width: 90%;
+    margin: 20px auto;
+    align-items: stretch;
+}
+
+.patient-stats .stat-card {
+    flex: 1;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+    .patient-stats {
+        flex-direction: column;
     }
 }

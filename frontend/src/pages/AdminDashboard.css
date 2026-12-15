@@ -193,3 +193,43 @@
         padding: 10px;
     }
 }
+.admin-content h1 {
+    color: #f573ee;
+}
+
+.admin-content h2 {
+    color: #4ba8e6;
+}
+
+.admin-content h3 {
+    color: #11ec77;
+}
+
+.admin-content p {
+    color: #000000;
+}
+
+.admin-nav span {
+    color: #0ce371;
+}
+
+.admin-stat-card button {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 6px;
+    background-color: #2e8b57;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+.admin-stat-card button:hover {
+    background-color: #246b45;
+}
+
+.admin-stat-card button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

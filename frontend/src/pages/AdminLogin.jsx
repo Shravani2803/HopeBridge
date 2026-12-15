@@ -9,6 +9,7 @@ function AdminLogin() {
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
 
@@ -27,7 +28,6 @@ function AdminLogin() {
 
             if (user.role !== "admin") {
                 setError("Access denied. Admin account required.");
-                setLoading(false);
                 return;
             }
 
@@ -54,7 +54,6 @@ function AdminLogin() {
                 <p>Sign in to manage HopeBridge</p>
 
                 <form onSubmit={handleLogin}>
-
                     <label>Email Address</label>
                     <input
                         type="email"
@@ -65,20 +64,22 @@ function AdminLogin() {
                     />
 
                     <label>Password</label>
-                    <input
-                        type="password"
-                        placeholder="Enter password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                    />
+                    <div className="password-wrapper">
+                        <input
+                            type={showPassword ? "text" : "password"}
+                            placeholder="Enter password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            required
+                        />
+
+                    </div>
 
                     {error && <p className="admin-error">{error}</p>}
 
                     <button type="submit" disabled={loading}>
                         {loading ? "Logging in..." : "Login as Admin"}
                     </button>
-
                 </form>
 
                 <Link to="/" className="admin-back-link">

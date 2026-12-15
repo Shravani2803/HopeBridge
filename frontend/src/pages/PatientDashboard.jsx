@@ -147,7 +147,7 @@ function PatientDashboard() {
             </nav>
             <main className="dashboard-content">
                 <div className="dashboard-heading">
-                    <h1>Welcome to Your Dashboard</h1>
+                    <h2>Welcome to Your Dashboard</h2>
                     <p>Manage your fundraising campaigns here.</p>
                 </div>
                 <section className="patient-stats">
@@ -189,7 +189,8 @@ function PatientDashboard() {
                         <label htmlFor="ifsc">IFSC code</label>
                         <input id="ifsc" name="ifsc" value={bankForm.ifsc} onChange={handleBankChange} maxLength="11" autoCapitalize="characters" required />
                         <label htmlFor="upiId">UPI ID (for display)</label>
-                        <input id="upiId" name="upiId" value={bankForm.upiId} onChange={handleBankChange} autoComplete="off" required />
+<input id="upiId" name="upiId" value={bankForm.upiId} onChange={handleBankChange} placeholder="example@oksbi" pattern="[a-zA-Z0-9._-]+@[a-zA-Z0-9]+"
+    title="Enter a valid UPI ID, e.g. name@oksbi" autoComplete="off" required/>
                         {bankMessage && <p className="form-success" role="status">{bankMessage}</p>}
                         {bankError && <p className="form-error" role="alert">{bankError}</p>}
                         <button type="submit" disabled={bankSaving}>
@@ -199,12 +200,15 @@ function PatientDashboard() {
                 </section>
                 <section className="patient-stats">
                     <div className="stat-card">
-                        <h3>Total Donations Received (Simulated)</h3>
+                        <h3>Total Donations Received</h3>
                         <h2>₹{totalReceived.toLocaleString("en-IN")}</h2>
                     </div>
                     <div className="stat-card">
-                        <h3>Donations are DEMO only</h3>
-                        <p>No money is transferred or received.</p>
+                        <h3>Donations </h3>
+                        <div className="stat-card">
+    <h3>Every Contribution Matters</h3>
+    <p>Your support helps bring hope to those in need.</p>
+</div>
                     </div>
                 </section>
                 <section className="campaign-form-section">
@@ -242,7 +246,7 @@ function PatientDashboard() {
                         />
                         {message && <p style={{ color: "green" }}>{message}</p>}
                         {error && <p style={{ color: "red" }}>{error}</p>}
-                        <button type="submit" disabled={loading}>
+                        <button type="Submit" disabled={loading}>
                             {loading ? "Submitting..." : "Submit Campaign"}
                         </button>
                     </form>
@@ -256,13 +260,7 @@ function PatientDashboard() {
                         </div>
                     ) : (
                         campaigns.map((campaign) => {
-                            const percentage = campaign.targetAmount > 0
-                                ? Math.min(
-                                    (campaign.raisedAmount / campaign.targetAmount) * 100,
-                                    100
-                                )
-                                : 0;
-
+const percentage = campaign.targetAmount > 0 ? Math.min( (campaign.raisedAmount / campaign.targetAmount) * 100,100):0;
                             return (
                                 <div className="stat-card" key={campaign._id}>
                                     <h3>{campaign.title}</h3>
@@ -290,7 +288,7 @@ function PatientDashboard() {
                                     {campaign.status === "approved" && bankDetails && (
                                         <div className="campaign-demo-qr">
                                             <h4>Share campaign demo link</h4>
-                                            <p>DEMO QR — opens HopeBridge only. It cannot initiate a UPI payment.</p>
+                                            <p>DEMO QR — opens HopeBridge only.</p>
                                             <img src={qrImageUrl(campaign._id)} alt={`Demo campaign QR for ${campaign.title}`} width="220" height="220" loading="lazy" />
                                             <p>UPI ID (informational): <strong>{bankDetails.upiId}</strong></p>
                                         </div>

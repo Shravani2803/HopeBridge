@@ -114,11 +114,10 @@ function AdminDashboard() {
                     </div>
                 </section>
                 <section className="pending-section admin-report-section">
-                    <h2>Simulated Donation Report</h2>
-                    <p>All entries are DEMO transactions. They do not represent real money received or transferred.</p>
+                    <h2>Donation Report</h2>
                     {reportsError && <p className="admin-error" role="alert">{reportsError}</p>}
                     {reportsLoading ? <div className="pending-list">Loading donation reports…</div> : donations.length === 0 ? (
-                        <div className="pending-list">No simulated transactions recorded.</div>
+                        <div className="pending-list">No transactions recorded.</div>
                     ) : (
                         <div className="admin-table-wrap">
                             <table className="admin-report-table">
@@ -142,7 +141,7 @@ function AdminDashboard() {
                                             <td>{donation.patient?.name || "—"}</td>
                                             <td>{donation.donor?.name || "—"}</td>
                                             <td>₹{(donation.amount || 0).toLocaleString("en-IN")}</td>
-                                            <td>{donation.paymentMethod || "UPI - Simulated"}</td>
+                                            <td>{donation.paymentMethod || "UPI"}</td>
                                             <td><span className={`admin-status admin-status-${donation.paymentStatus}`}>{donation.paymentStatus}</span></td>
                                             <td>{donation.transactionDate
                                                 ? new Date(donation.transactionDate).toLocaleString("en-IN")
@@ -164,7 +163,9 @@ function AdminDashboard() {
                             {balances.map((campaign) => {
                                 const target = campaign.targetAmount || 0;
                                 const raised = campaign.raisedAmount || 0;
-                                const progress = target > 0 ? Math.min((raised / target) * 100, 100) : 0;
+                            const progress = target > 0
+    ? Math.min((raised / target) * 100, 100)
+    : 0;
                                 return (
                                     <article className="admin-balance-card" key={campaign._id}>
                                         <h3>{campaign.title}</h3>
@@ -173,7 +174,7 @@ function AdminDashboard() {
                                         <div className="admin-progress-track" role="progressbar" aria-label={`${campaign.title} funding progress`} aria-valuenow={Math.round(progress)} aria-valuemin="0" aria-valuemax="100">
                                             <div style={{ width: `${progress}%` }} />
                                         </div>
-                                        <small>{Math.round(progress)}% · ₹{Math.max(target - raised, 0).toLocaleString("en-IN")} remaining</small>
+                                        <small>{Math.round(progress)}% · ₹{Math.max(target - raised, 0).toLocaleString("en-IN")} Remaining</small>
                                     </article>
                                 );
                             })}
@@ -241,11 +242,12 @@ function AdminDashboard() {
                                         }}
                                     />
                                 )}
-                                <div style={{
-                                    display: "flex",
-                                    gap: "12px",
-                                    marginTop: "15px"
-                                }}>
+                               <div style={{
+    display: "flex",
+    justifyContent: "center",
+    gap: "12px",
+    marginTop: "15px"
+}}>
                                     <button
                                         onClick={() =>
                                             handleAction(campaign._id, "approve")

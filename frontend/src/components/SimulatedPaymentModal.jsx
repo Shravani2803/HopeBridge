@@ -15,7 +15,7 @@ function SimulatedPaymentModal({ campaign, initialAmount, onClose, onPaymentUpda
     const submitPayment = async () => {
         setError("");
         if (!/^\d{4}$/.test(dummyPin)) {
-            setError("Enter any 4 digits as a demo PIN. Do not enter a real UPI PIN.");
+            setError("Enter 4 digits UPI PIN.");
             return;
         }
 
@@ -47,21 +47,20 @@ function SimulatedPaymentModal({ campaign, initialAmount, onClose, onPaymentUpda
             const status = response.data.donation?.paymentStatus;
             if (status === "completed") {
                 setStep("success");
-                setResultMessage("Payment Successful — simulated only. No money was transferred.");
+                setResultMessage("Payment Successful");
             } else if (status === "failed") {
                 setStep("failed");
-                setResultMessage("Payment Failed — simulated only. Campaign balance was not changed.");
+                setResultMessage("Payment Failed ");
             } else {
                 setStep("failed");
-                setResultMessage(response.data.message || "The simulated payment did not complete.");
+                setResultMessage(response.data.message || "The payment did not complete.");
             }
             await onPaymentUpdate();
         } catch (requestError) {
             setStep("error");
             setError(
-                requestError.response?.data?.message ||
-                requestError.message ||
-                "Could not confirm the simulated payment. Check donation history before retrying."
+                requestError.response?.data?.message || requestError.message ||
+                "Could not confirm the payment. Check donation history before retrying."
             );
             await onPaymentUpdate();
         } finally {
@@ -78,7 +77,7 @@ function SimulatedPaymentModal({ campaign, initialAmount, onClose, onPaymentUpda
                     ×
                 </button>
                 <div className="payment-brand"><span className="payment-brand-mark">H</span> HopeBridge <span>DEMO</span></div>
-                <div className="payment-demo-banner">SIMULATED TRANSACTION · NO REAL MONEY TRANSFER</div>
+                <div className="payment-demo-banner">UPI TRANSACTION</div>
                 <h2 id="payment-title">Support {patientName}</h2>
                 <p className="payment-campaign-title">{campaign.title}</p>
                 <p className="payment-campaign-description">{campaign.description}</p>
@@ -110,16 +109,16 @@ function SimulatedPaymentModal({ campaign, initialAmount, onClose, onPaymentUpda
                                 return;
                             }
                             setStep("pin");
-                        }}>Continue to simulated UPI</button>
+                        }}>Continue to UPI</button>
                     </>
                 )}
 
                 {step === "pin" && (
                     <>
                         <div className="demo-pin-note">
-                            Demonstration only. Enter any 4 digits. Never enter your actual UPI PIN, OTP, or banking password.
+                           Enter  4 digits
                         </div>
-                        <label htmlFor="demo-pin">Dummy demo PIN</label>
+                        <label htmlFor="demo-pin">PIN</label>
                         <input
                             id="demo-pin"
                             type="password"
@@ -130,9 +129,8 @@ function SimulatedPaymentModal({ campaign, initialAmount, onClose, onPaymentUpda
                             onChange={(event) => setDummyPin(event.target.value.replace(/\D/g, "").slice(0, 4))}
                             aria-describedby="pin-safety-note"
                         />
-                        <p id="pin-safety-note" className="payment-safety-note">This value is never sent to the server or stored.</p>
                         {error && <p className="payment-error" role="alert">{error}</p>}
-                        <button className="payment-primary" type="button" onClick={submitPayment}>Pay Now · DEMO</button>
+                        <button className="payment-primary" type="button" onClick={submitPayment}>Pay Now</button>
                         <button className="payment-secondary" type="button" onClick={() => {
                             setDummyPin("");
                             setError("");
@@ -144,8 +142,8 @@ function SimulatedPaymentModal({ campaign, initialAmount, onClose, onPaymentUpda
                 {step === "processing" && (
                     <div className="payment-processing" role="status">
                         <div className="payment-spinner" />
-                        <strong>Processing simulated payment…</strong>
-                        <span>Please wait. No real payment is being made.</span>
+                        <strong>Processing payment…</strong>
+                        <span>Please wait until transaction is complete.</span>
                     </div>
                 )}
 

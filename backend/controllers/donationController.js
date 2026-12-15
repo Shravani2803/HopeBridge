@@ -127,14 +127,6 @@ const confirmDonation = async (req, res) => {
                 return;
             }
 
-            // The payment result is generated on the server for this demo.
-            if (crypto.randomInt(0, 100) >= 90) {
-                donation.paymentStatus = "failed";
-                donation.transactionDate = new Date();
-                await donation.save({ session });
-                result = { kind: "failed", donation };
-                return;
-            }
 
             const campaign = await Campaign.findOneAndUpdate(
                 {
