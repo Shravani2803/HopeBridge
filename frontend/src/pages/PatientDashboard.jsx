@@ -5,6 +5,13 @@ import API from "../services/api";
 import "./PatientDashboard.css";
 
 function PatientDashboard() {
+    const emptyBankForm = {
+        accountHolderName: "",
+        accountNumber: "",
+        confirmAccountNumber: "",
+        ifsc: "",
+        upiId: ""
+    };
     const [form, setForm] = useState({
         title: "",
         category: "",
@@ -12,6 +19,13 @@ function PatientDashboard() {
         targetAmount: "",
         image: ""
     });
+    const [bankForm, setBankForm] = useState(emptyBankForm);
+    const [bankDetails, setBankDetails] = useState(null);
+    const [bankLoading, setBankLoading] = useState(true);
+    const [bankSaving, setBankSaving] = useState(false);
+    const [bankMessage, setBankMessage] = useState("");
+    const [bankError, setBankError] = useState("");
+    const [receivedDonations, setReceivedDonations] = useState([]);
     const [campaigns, setCampaigns] = useState([]);
     const [loading, setLoading] = useState(false);
     const [fetching, setFetching] = useState(true);
@@ -31,9 +45,51 @@ function PatientDashboard() {
             setFetching(false);
         }
     };
-    useEffect(() => {loadCampaigns();}, []);
+    const loadBankDetails = async () => {
+        try {
+            const [bankResponse, donationsResponse] = await Promise.all([
+                API.get("/bank-details/me", {
+                    headers: { Authorization: `Bearer ${token}` }
+                }),
+                API.get("/donations/received", {
+                    headers: { Authorization: `Bearer ${token}` }
+                })
+            ]);
+            setBankDetails(bankResponse.data.bankDetails);
+            setReceivedDonations(donationsResponse.data.donations || []);
+        } catch (err) {
+            setBankError(err.response?.data?.message || "Unable to load bank details.");
+        } finally {
+            setBankLoading(false);
+        }
+    };
+    useEffect(() => {
+        loadCampaigns();
+        loadBankDetails();
+    }, []);
     const handleChange = (e) => {
         setForm({...form,[e.target.name]: e.target.value});
+    };
+    const handleBankChange = (e) => {
+        setBankForm({ ...bankForm, [e.target.name]: e.target.value });
+    };
+    const handleBankSubmit = async (e) => {
+        e.preventDefault();
+        setBankMessage("");
+        setBankError("");
+        setBankSaving(true);
+        try {
+            const response = await API.put("/bank-details/me", bankForm, {
+                headers: { Authorization: `Bearer ${token}` }
+            });
+            setBankDetails(response.data.bankDetails);
+            setBankForm(emptyBankForm);
+            setBankMessage(response.data.message);
+        } catch (err) {
+            setBankError(err.response?.data?.message || "Unable to save bank details.");
+        } finally {
+            setBankSaving(false);
+        }
     };
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -66,6 +122,12 @@ function PatientDashboard() {
     const totalRaised = campaigns.reduce((total, campaign) => total + (campaign.raisedAmount || 0), 0);
     const totalDonors = campaigns.reduce(
         (total, campaign) => total + (campaign.donorCount || 0),0);
+    const totalReceived = receivedDonations.reduce(
+        (total, donation) => total + (donation.amount || 0), 0);
+    const qrImageUrl = (campaignId) => {
+        const demoUrl = `${window.location.origin}/donor/dashboard?campaign=${encodeURIComponent(campaignId)}`;
+        return `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=12&data=${encodeURIComponent(demoUrl)}`;
+    };
     
     return (
         <div className="patient-dashboard">
@@ -100,6 +162,49 @@ function PatientDashboard() {
                     <div className="stat-card">
                         <h3>Total Donors</h3>
                         <h2>{totalDonors}</h2>
+                    </div>
+                </section>
+                <section className="bank-details-section">
+                    <h2>Patient Bank Details</h2>
+                    <p>These details are for HopeBridge demo records only. We never request a UPI PIN, OTP, or banking password.</p>
+                    {bankLoading ? <p>Loading bank details…</p> : bankDetails ? (
+                        <div className="registered-bank-details">
+                            <p><strong>Account holder:</strong> {bankDetails.accountHolderName}</p>
+                            <p><strong>Account number:</strong> {bankDetails.accountNumber}</p>
+                            <p><strong>IFSC:</strong> {bankDetails.ifsc}</p>
+                            <p><strong>UPI ID:</strong> {bankDetails.upiId}</p>
+                            <p className="verification-status">
+                                Format status: <strong>{bankDetails.verificationStatus === "format_valid" ? "Format valid" : bankDetails.verificationStatus}</strong>
+                            </p>
+                            <p>{bankDetails.verificationMessage}</p>
+                        </div>
+                    ) : null}
+                    <form className="campaign-form bank-details-form" onSubmit={handleBankSubmit}>
+                        <label htmlFor="accountHolderName">Account holder name</label>
+                        <input id="accountHolderName" name="accountHolderName" value={bankForm.accountHolderName} onChange={handleBankChange} autoComplete="name" required />
+                        <label htmlFor="accountNumber">Bank account number</label>
+                        <input id="accountNumber" name="accountNumber" inputMode="numeric" pattern="[0-9]{9,18}" minLength="9" maxLength="18" value={bankForm.accountNumber} onChange={handleBankChange} autoComplete="off" required />
+                        <label htmlFor="confirmAccountNumber">Confirm account number</label>
+                        <input id="confirmAccountNumber" name="confirmAccountNumber" inputMode="numeric" pattern="[0-9]{9,18}" minLength="9" maxLength="18" value={bankForm.confirmAccountNumber} onChange={handleBankChange} autoComplete="off" required />
+                        <label htmlFor="ifsc">IFSC code</label>
+                        <input id="ifsc" name="ifsc" value={bankForm.ifsc} onChange={handleBankChange} maxLength="11" autoCapitalize="characters" required />
+                        <label htmlFor="upiId">UPI ID (for display)</label>
+                        <input id="upiId" name="upiId" value={bankForm.upiId} onChange={handleBankChange} autoComplete="off" required />
+                        {bankMessage && <p className="form-success" role="status">{bankMessage}</p>}
+                        {bankError && <p className="form-error" role="alert">{bankError}</p>}
+                        <button type="submit" disabled={bankSaving}>
+                            {bankSaving ? "Saving…" : bankDetails ? "Update Bank Details" : "Register Bank Details"}
+                        </button>
+                    </form>
+                </section>
+                <section className="patient-stats">
+                    <div className="stat-card">
+                        <h3>Total Donations Received (Simulated)</h3>
+                        <h2>₹{totalReceived.toLocaleString("en-IN")}</h2>
+                    </div>
+                    <div className="stat-card">
+                        <h3>Donations are DEMO only</h3>
+                        <p>No money is transferred or received.</p>
                     </div>
                 </section>
                 <section className="campaign-form-section">
@@ -181,6 +286,15 @@ function PatientDashboard() {
                                     </div>
                                     <p>{Math.round(percentage)}% funded</p>
                                     <p>Donors: {campaign.donorCount}</p>
+                                    <p>Remaining: ₹{Math.max(campaign.targetAmount - campaign.raisedAmount, 0).toLocaleString("en-IN")}</p>
+                                    {campaign.status === "approved" && bankDetails && (
+                                        <div className="campaign-demo-qr">
+                                            <h4>Share campaign demo link</h4>
+                                            <p>DEMO QR — opens HopeBridge only. It cannot initiate a UPI payment.</p>
+                                            <img src={qrImageUrl(campaign._id)} alt={`Demo campaign QR for ${campaign.title}`} width="220" height="220" loading="lazy" />
+                                            <p>UPI ID (informational): <strong>{bankDetails.upiId}</strong></p>
+                                        </div>
+                                    )}
                                 </div>
                             );
                         })

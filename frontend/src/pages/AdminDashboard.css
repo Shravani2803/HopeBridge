@@ -80,8 +80,116 @@
     border-radius: 7px;
     margin-top: 20px;
 }
+.admin-report-section > p {
+    color: #718078;
+    line-height: 1.5;
+}
+.admin-error {
+    color: #b42318;
+}
+.admin-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 18px;
+    border: 1px solid #e1e9e3;
+    border-radius: 8px;
+}
+.admin-report-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+}
+.admin-report-table th,
+.admin-report-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e8eee9;
+    vertical-align: top;
+}
+.admin-report-table th {
+    background: #f5f8f6;
+    color: #526259;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.admin-report-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+.admin-transaction-id {
+    min-width: 180px;
+    color: #553b85;
+    font-family: monospace;
+    overflow-wrap: anywhere;
+}
+.admin-status {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 99px;
+    background: #edf0ed;
+    color: #4c5c51;
+    font-size: 11px;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+.admin-status-completed,
+.admin-status-format_valid {
+    background: #e4f4e9;
+    color: #20643a;
+}
+.admin-status-failed,
+.admin-status-cancelled {
+    background: #fde9e7;
+    color: #a33127;
+}
+.admin-status-pending {
+    background: #fff4d6;
+    color: #785400;
+}
+.admin-status-not_registered {
+    background: #edf0ed;
+    color: #4c5c51;
+}
+.admin-balance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 14px;
+    margin-top: 18px;
+}
+.admin-balance-card {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid #e1e9e3;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+.admin-balance-card h3 {
+    margin: 0 0 8px;
+    color: #244b37;
+}
+.admin-balance-card p,
+.admin-balance-card small {
+    color: #718078;
+}
+.admin-progress-track {
+    height: 9px;
+    margin: 12px 0 8px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: #e0e8e2;
+}
+.admin-progress-track > div {
+    height: 100%;
+    background: #347b50;
+}
 @media (max-width: 700px) {
     .admin-stats {
         grid-template-columns: 1fr;
+    }
+    .pending-section {
+        padding: 20px;
+    }
+    .admin-report-table th,
+    .admin-report-table td {
+        padding: 10px;
     }
 }
